@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio | Muhammad Wildan Alif - Web Developer - Backend Developer</title>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f8fafc;
+      --bg-dark: #0f172a;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --glass: rgba(255, 255, 255, 0.1);
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-follower {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.3s ease;
+      opacity: 0.5;
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: float 6s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Navigation */
+    nav.navbar {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 1rem 0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .navbar.scrolled {
+      background: rgba(15, 23, 42, 0.95);
+      color: white;
+    }
+
+    .navbar.scrolled h3,
+    .navbar.scrolled .nav-links a {
+      color: white;
+    }
+
+    .navbar .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-1);
+      border-radius: 25px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    .nav-links a:hover::before {
+      opacity: 1;
+    }
+
+    .nav-links a:hover {
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--gradient-1);
+      color: var(--white);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+      animation: slideInDown 1s ease-out;
+    }
+
+    .hero .subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      animation: slideInUp 1s ease-out 0.3s both;
+    }
+
+    .typing-container {
+      height: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    #typing {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #60a5fa;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.5rem;
+      background: #60a5fa;
+      margin-left: 2px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: slideInUp 1s ease-out 0.6s both;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--gradient-2);
+      color: white;
+      box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    /* Sections */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+      position: relative;
+    }
+
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      color: var(--primary);
+      position: relative;
+      font-weight: 700;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-1);
+      border-radius: 2px;
+    }
+
+    /* About Section */
+    .about {
+      background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.9) 100%);
+      border-radius: 20px;
+      margin: 2rem auto;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .about p {
+      font-size: 1.2rem;
+      line-height: 2;
+      text-align: center;
+      color: var(--text-light);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Skills Section */
+    .skills {
+      text-align: center;
+    }
+
+    .skill-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .skill-category {
+      padding: 2rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .skill-category h3 {
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .skill-tags span {
+      background: var(--gradient-1);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .skill-tags span:hover {
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Projects Section */
+    .projects {
+      background: var(--bg-dark);
+      color: white;
+      border-radius: 20px;
+      margin: 2rem auto;
+    }
+
+    .projects h2 {
+      color: white;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      padding: 2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .project-card:hover::before {
+      left: 100%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border-color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .project-card p {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .project-card a {
+      color: var(--accent-light);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .project-card a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    /* Contact Section */
+    .contact {
+      text-align: center;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin: 2rem auto;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .contact-item {
+      padding: 2rem;
+      background: var(--gradient-3);
+      color: white;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .contact-item i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: var(--primary);
+      color: white;
+      position: relative;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-1);
+      color: white;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    /* Animations */
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.1rem;
+      }
+
+      #typing {
+        font-size: 1.2rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 4rem 1rem;
+      }
+
+      .cursor,
+      .cursor-follower {
+        display: none;
+      }
+    }
+
+    /* Loading Animation */
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.5s ease;
+    }
+
+    .loading.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- Floating Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <h3>Muhammad Wildan Alif-Portofolio</h3>
+      <ul class="nav-links">
+        <li><a href="#about"><i class="fas fa-user"></i> Tentang</a></li>
+        <li><a href="#skills"><i class="fas fa-code"></i> Keahlian</a></li>
+        <li><a href="#projects"><i class="fas fa-project-diagram"></i> Proyek</a></li>
+        <li><a href="#contact"><i class="fas fa-envelope"></i> Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Muhammad Wildan Alif</h1>
+      <p class="subtitle">Passionate Backend Developer from SMK Wikrama Bogor</p>
+      <div class="typing-container">
+        <span id="typing"></span><span class="typing-cursor"></span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">
+          <i class="fas fa-rocket"></i> Lihat Karya Saya
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          <i class="fas fa-paper-plane"></i> Hubungi Saya
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section class="about" id="about" data-aos="fade-up">
+    <h2>Tentang Saya</h2>
+    <p>
+      Saya adalah seorang <strong>Backend Developer</strong> lulusan SMK Wikrama Bogor dengan passion tinggi dalam pengembangan web. 
+      Dengan spesialisasi <strong>Backend Development</strong>, saya berpengalaman menggunakan Laravel, PostgreSQL, dan membangun 
+      aplikasi berbasis data yang efisien, aman, dan scalable. Saya selalu antusias mempelajari teknologi terbaru dan 
+      mengimplementasikannya dalam proyek-proyek inovatif.
+    </p>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills" id="skills" data-aos="fade-up">
+    <h2>Keahlian Teknis</h2>
+    <div class="skill-categories">
+      <div class="skill-category" data-aos="flip-left" data-aos-delay="100">
+        <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+        <div class="skill-tags">
+          <span>HTML5</span>
+          <span>CSS3</span>
+          <span>JavaScript</span>
+          <span>Vue.js</span>
+          <span>Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-category" data-aos="flip-left" data-aos-delay="200">
+        <h3><i class="fas fa-server"></i> Backend</h3>
+        <div class="skill-tags">
+          <span>PHP</span>
+          <span>Laravel</span>
+          <span>Node.js</span>
+          <span>RESTful API</span>
+          <span>Authentication</span>
+        </div>
+      </div>
+      <div class="skill-category" data-aos="flip-left" data-aos-delay="300">
+        <h3><i class="fas fa-database"></i> Database</h3>
+        <div class="skill-tags">
+          <span>PostgreSQL</span>
+          <span>MySQL</span>
+          <span>Database Design</span>
+          <span>Query Optimization</span>
+        </div>
+      </div>
+      <div class="skill-category" data-aos="flip-left" data-aos-delay="400">
+        <h3><i class="fas fa-tools"></i> Tools & Others</h3>
+        <div class="skill-tags">
+          <span>Git</span>
+          <span>GitHub</span>
+          <span>VS Code</span>
+          <span>Postman</span>
+          <span>Linux</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects" id="projects">
+    <h2 data-aos="fade-up">Portfolio Proyek</h2>
+    <div class="project-grid">
+     <div class="project-card" data-aos="zoom-in" data-aos-delay="100">
+    <h3><i class="fas fa-book"></i> Buku Tamu Digital</h3>
+    <p>Aplikasi buku tamu berbasis CodeIgniter 3 yang memungkinkan pengunjung mengisi nama, email, dan pesan. Dilengkapi dengan fitur filter tanggal, ekspor CSV, statistik real-time, dan tampilan responsif yang ramah perangkat mobile.</p>
+    <a href="https://github.com/WildanAlif8/BUKU-TAMU" target="https://github.com/WildanAlif8/BUKU-TAMU">
+    <i class="fab fa-github"></i> Lihat di GitHub
+    </a>
+    </div>
+
+      <div class="project-card" data-aos="zoom-in" data-aos-delay="600">
+  <h3><i class="fas fa-shopping-cart"></i> E-commerce App</h3>
+  <p>Aplikasi toko online sederhana yang mendukung fitur CRUD produk, manajemen kategori, keranjang belanja, dan proses checkout. Cocok sebagai dasar untuk pengembangan sistem belanja daring yang lebih kompleks.</p>
+  <a href="https://github.com/WildanAlif8/E-commerce" target="https://github.com/WildanAlif8/E-commerce">
+    <i class="fab fa-github"></i> Lihat di GitHub
+  </a>
+</div>
+
+     <div class="project-card" data-aos="zoom-in" data-aos-delay="900">
+  <h3><i class="fas fa-user-check"></i> Aplikasi Absensi Siswa</h3>
+  <p>Aplikasi absensi berbasis web yang dibangun dengan Laravel. Menyediakan fitur pencatatan kehadiran siswa, manajemen data siswa dan kelas, serta pencarian data absensi secara efisien. Cocok digunakan oleh sekolah atau institusi pendidikan.</p>
+  <a href="https://github.com/WildanAlif8/absensi" target="https://github.com/WildanAlif8/absensi">
+    <i class="fab fa-github"></i> Lihat di GitHub
+  </a>
+</div>
+
+      <div class="project-card" data-aos="zoom-in" data-aos-delay="1000">
+  <h3><i class="fas fa-donate"></i> Aplikasi Pencatatan Infak</h3>
+  <p>Aplikasi pencatatan infak dan sedekah yang memungkinkan pengelolaan data donatur, nominal infak, serta laporan keuangan. Menyediakan fitur tambah/edit data, pencarian, dan tampilan yang responsif untuk kemudahan akses.</p>
+  <a href="https://github.com/WildanAlif8/pwinfaq" target="https://github.com/WildanAlif8/pwinfaq">
+    <i class="fab fa-github"></i> Lihat di GitHub
+  </a>
+</div>
+
+      <div class="project-card" data-aos="zoom-in" data-aos-delay="700">
+  <h3><i class="fas fa-box-open"></i> Product Management</h3>
+  <p>Aplikasi manajemen produk sederhana yang mencakup fitur CRUD produk, manajemen kategori, dan pencarian. Dibuat untuk memudahkan pengelolaan inventaris atau katalog produk secara efisien.</p>
+  <a href="https://github.com/WildanAlif8/product_management" target="https://github.com/WildanAlif8/product_management">
+    <i class="fab fa-github"></i> Lihat di GitHub
+  </a>
+</div>
+
+      <div class="project-card" data-aos="zoom-in" data-aos-delay="1100">
+  <h3><i class="fas fa-receipt"></i>Aplikasi Kasir</h3>
+  <p>Aplikasi kasir yang Mendukung fitur CRUD produk, transaksi penjualan, pencetakan struk, dan perhitungan total otomatis. Dirancang dengan tampilan sederhana dan fungsional untuk kebutuhan toko kecil atau UMKM.</p>
+  <a href="https://github.com/WildanAlif8/12108626_ujikomkasir" target="https://github.com/WildanAlif8/12108626_ujikomkasir">
+    <i class="fab fa-github"></i> Lihat di GitHub
+  </a>
+</div>
+
+    </div>
+  </section>
+
+ <section class="contact" id="contact" data-aos="fade-up">
+  <h2>Mari Berkolaborasi!</h2>
+  <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 2rem;">
+    Saya siap membantu mewujudkan proyek digital Anda dengan solusi teknologi terdepan
+  </p>
+
+  <div class="contact-info">
+
+    <a href="mailto:wildanalif00@gmail.com" target="_blank" style="text-decoration: none; color: inherit;">
+      <div class="contact-item" data-aos="flip-up" data-aos-delay="100">
+        <i class="fas fa-envelope"></i>
+        <h3>Email</h3>
+        <p>wildanalif00@gmail.com</p>
+      </div>
+    </a>
+
+    <a href="https://wa.me/6281213875087?text=Halo%2C%20saya%20tertarik%20untuk%20berkolaborasi%20dengan%20Anda" target="_blank" style="text-decoration: none; color: inherit;">
+      <div class="contact-item" data-aos="flip-up" data-aos-delay="200">
+        <i class="fab fa-whatsapp"></i>
+        <h3>WhatsApp</h3>
+        <p>+62 812-1387-5087</p>
+      </div>
+    </a>
+
+    <a href="https://www.linkedin.com/in/muhammad-wildan-alif-588ab321b/" target="https://www.linkedin.com/in/muhammad-wildan-alif-588ab321b/" style="text-decoration: none; color: inherit;">
+      <div class="contact-item" data-aos="flip-up" data-aos-delay="300">
+        <i class="fab fa-linkedin"></i>
+        <h3>LinkedIn</h3>
+        <p>Muhammad Wildan Alif</p>
+      </div>
+    </a>
+
+  </div>
+
+  <a href="https://drive.google.com/file/d/1XuUfBFLQV0N-GdH5x9Ix_jfBPWTO7uAc/view?usp=sharing" class="btn btn-primary" download>
+    <i class="fas fa-download"></i> Download CV Lengkap
+  </a>
+</section>
+
+
+
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-links">
+        <a href="https://github.com/WildanAlif8?tab=repositories" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/muhammad-wildan-alif-588ab321b/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/wildanalif8/" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <p>&copy;  Muhammad Wildan Alif </p>
+      <p style="margin-top: 0.5rem; opacity: 0.7; font-size: 0.9rem;">
+        Programming is logic crafted with creativity
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Loading Screen
+    window.addEventListener('load', () => {
+      const loading = document.getElementById('loading');
+      setTimeout(() => {
+        loading.classList.add('fade-out');
+        setTimeout(() => {
+          loading.style.display = 'none';
+        }, 500);
+      }, 1500);
+    });
+
+    // Custom Cursor
+    const cursor = document.querySelector('.cursor');
+    const cursorFollower = document.querySelector('.cursor-follower');
+
+    if (window.innerWidth > 768) {
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        
+        setTimeout(() => {
+          cursorFollower.style.left = e.clientX + 'px';
+          cursorFollower.style.top = e.clientY + 'px';
+        }, 100);
+      });
+
+      // Cursor effects on hover
+      document.querySelectorAll('a, button, .btn').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.transform = 'scale(1.5)';
+          cursorFollower.style.transform = 'scale(1.5)';
+        });
+        
+        el.addEventListener('mouseleave', () => {
+          cursor.style.transform = 'scale(1)';
+          cursorFollower.style.transform = 'scale(1)';
+        });
+      });
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Typing animation
+    const texts = [
+      'Backend Specialist ⚡',
+      'Laravel 🚀',
+      'PostgreSQL 🗄️',
+      'Full Stack Developer 💻',
+      'Problem Solver 🧩'
+    ];
+    
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingSpeed = 100;
+    const deletingSpeed = 50;
+    const pauseBetweenTexts = 2000;
+
+    function typeWriter() {
+      const currentText = texts[textIndex];
+      const typingElement = document.getElementById('typing');
+
+      if (!isDeleting) {
+        // Typing
+        typingElement.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentText.length) {
+          isDeleting = true;
+          setTimeout(typeWriter, pauseBetweenTexts);
+          return;
+        }
+      } else {
+        // Deleting
+        typingElement.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          textIndex = (textIndex + 1) % texts.length;
+        }
+      }
+
+      setTimeout(typeWriter, isDeleting ? deletingSpeed : typingSpeed);
+    }
+
+    setTimeout(typeWriter, 1000);
+
+    // Floating Particles
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 6 + 's';
+      particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.getElementById('particles').appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, 6000);
+    }
+
+    // Create particles periodically
+    setInterval(createParticle, 300);
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Add scroll reveal animation to sections
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all sections
+    document.querySelectorAll('section').forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(30px)';
+      section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+      observer.observe(section);
+    });
+
+    // Parallax effect for hero section
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+    });
+
+    // Add interactive hover effects to project cards
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-15px) rotateX(5deg) rotateY(5deg)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+      });
+    });
+
+    // Skill tags animation
+    document.querySelectorAll('.skill-tags span').forEach((tag, index) => {
+      tag.addEventListener('mouseenter', function() {
+        this.style.animationDelay = index * 0.1 + 's';
+        this.classList.add('bounce');
+      });
+      
+      tag.addEventListener('mouseleave', function() {
+        this.classList.remove('bounce');
+      });
+    });
+
+    // Add click effect to buttons
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple');
+        
+        this.appendChild(ripple);
+        
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+    });
+
+    // Add CSS for ripple effect
+    const style = document.createElement('style');
+    style.textContent = `
+      .btn {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        pointer-events: none;
+      }
+      
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+      
+      .bounce {
+        animation: bounce 0.5s ease;
+      }
+      
+      @keyframes bounce {
+        0%, 20%, 60%, 100% {
+          transform: translateY(0) scale(1);
+        }
+        40% {
+          transform: translateY(-10px) scale(1.1);
+        }
+        80% {
+          transform: translateY(-5px) scale(1.05);
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Console welcome message
+    console.log('%c🚀 Welcome to Wildan\'s Portfolio!', 'color: #3b82f6; font-size: 20px; font-weight: bold;');
+    console.log('%cBuilt with ❤️ using vanilla HTML, CSS & JavaScript', 'color: #10b981; font-size: 14px;');
+    console.log('%cInterested in collaborating? Contact: wildan.dev@gmail.com', 'color: #f59e0b; font-size: 12px;');
+  </script>
+</body>
+</html>
